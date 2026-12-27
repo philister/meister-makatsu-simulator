@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meister Makatsu Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Reiner Knizia · 2–6 Spieler</p>
+        <h1>Meister Makatsu Simulator</h1>
+        <p>Vergleiche Strategien über tausende vollständige Partien und finde heraus, welche Kartenpolitik statistisch am besten abschneidet.</p>
+      </div>
+      <span class="badge">3 Phasen · 11 Runden</span>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="config-title">
+        <h2 id="config-title">Simulation konfigurieren</h2>
+        <p>Wähle mindestens zwei Strategien. Jede Partie enthält jede ausgewählte Strategie genau einmal; die Sitzplätze rotieren über die Durchläufe.</p>
+        <fieldset>
+          <legend>Strategien</legend>
+          <div id="strategy-options" class="strategy-grid"></div>
+        </fieldset>
+        <div class="form-row">
+          <label>
+            Anzahl Spiele
+            <input id="games" type="number" min="100" max="1000000" step="100" value="10000" />
+          </label>
+          <label>
+            Startseed
+            <input id="seed" type="text" value="makatsu" autocomplete="off" />
+          </label>
+        </div>
+        <button id="run" type="button">Simulation starten</button>
+        <p id="form-error" class="error" role="alert"></p>
+        <div id="progress-wrap" class="progress-wrap" hidden>
+          <progress id="progress" max="100" value="0"></progress>
+          <span id="progress-text"></span>
+        </div>
+      </section>
+      <section id="results" class="panel" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Ergebnisse</h2>
+        <p id="summary" class="summary"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Rang</th>
+                <th scope="col">Strategie</th>
+                <th scope="col">Siege</th>
+                <th scope="col">Siegquote</th>
+                <th scope="col">95%-KI</th>
+                <th scope="col">Ø Minuspunkte</th>
+                <th scope="col">Median</th>
+              </tr>
+            </thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+        <p class="hint">Rangfolge nach Siegquote, bei Gleichstand nach durchschnittlichen Minuspunkten. Das Konfidenzintervall wird mit der Wilson-Methode berechnet.</p>
+      </section>
+      <section class="panel" aria-labelledby="rules-title">
+        <h2 id="rules-title">Abgebildete Regeln</h2>
+        <ul class="rule-list">
+          <li>Jedes Dojo-Deck enthält 24 Karten: Werte 1–8 in Blau, Gelb und Lila.</li>
+          <li>Phase 1 hat 6 Runden, Phase 2 hat 3 Runden und Phase 3 hat 2 Runden.</li>
+          <li>Blau und Lila kosten 1 Chip, Gelb kostet 2 Chips; die Chipwerte steigen pro Phase von 1 auf 2 auf 3 Punkte.</li>
+          <li>Bei Gleichstand in einer Farbe gewinnt die zuletzt ausgespielte Karte. Lila vergibt zusätzlich den Meister Makatsu.</li>
+          <li>Bei Gleichstand der Minderpunktzahl gewinnt der Spieler mit dem Meister Makatsu, unabhängig vom Punktestand.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
