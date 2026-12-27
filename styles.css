@@ -104,22 +104,20 @@ legend {
 .strategy-option {
   display: flex;
   gap: 0.7rem;
-  align-items: start;
+  align-items: center;
   padding: 0.85rem;
   border: 1px solid #344449;
   border-radius: 0.75rem;
   background: #111a1e;
-  cursor: pointer;
 }
 
-.strategy-option:has(input:checked) {
+.strategy-option:focus-within {
   border-color: #75c7a4;
   background: #19332b;
 }
 
-.strategy-option input {
-  margin-top: 0.25rem;
-  accent-color: #75c7a4;
+.strategy-option > span:first-child {
+  flex: 1;
 }
 
 .strategy-option strong,
@@ -131,6 +129,26 @@ legend {
   margin-top: 0.25rem;
   color: #aab9bd;
   line-height: 1.4;
+}
+
+.player-count {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: #aab9bd;
+  font-size: 0.8rem;
+}
+
+.strategy-option input[type="number"] {
+  width: 4.5rem;
+  padding: 0.45rem;
+  text-align: center;
+}
+
+.player-total {
+  margin: 0.75rem 0 0;
+  color: #b8c5c8;
 }
 
 .form-row {

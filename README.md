@@ -18,7 +18,7 @@ npm test
 
 ## Simulation
 
-Jede Partie enthält jede ausgewählte Strategie genau einmal. Über die Durchläufe rotieren die Strategien die Sitzplätze, damit Startposition und Meister-Makatsu-Reihenfolge nicht einseitig begünstigt werden. Alle Partien sind über den Startseed reproduzierbar.
+Für jede Strategie lässt sich die Anzahl Spieler von 0 bis 6 einstellen. Insgesamt müssen 2 bis 6 Spieler teilnehmen. Jede Partie verwendet diese Verteilung; über die Durchläufe rotieren die Sitzplätze, damit Startposition und Meister-Makatsu-Reihenfolge nicht einseitig begünstigt werden. Siegquoten und Punktestatistiken werden pro Spieler mit der jeweiligen Strategie berechnet. Alle Partien sind über den Startseed reproduzierbar.
 
 Enthalten sind sechs Strategien:
 
