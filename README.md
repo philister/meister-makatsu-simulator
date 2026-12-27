@@ -18,9 +18,9 @@ npm test
 
 ## Simulation
 
-Jede Partie enthält jede ausgewählte Strategie genau einmal. Über die Durchläufe rotieren die Strategien die Sitzplätze, damit Startposition und Meister-Makatsu-Reihenfolge nicht einseitig begünstigt werden. Alle Partien sind über den Startseed reproduzierbar.
+Für jede Strategie lässt sich die Anzahl Spieler von 0 bis 6 einstellen. Insgesamt müssen 2 bis 6 Spieler teilnehmen. Jede Partie verwendet diese Verteilung; über die Durchläufe rotieren die Sitzplätze, damit Startposition und Meister-Makatsu-Reihenfolge nicht einseitig begünstigt werden. Siegquoten und Punktestatistiken werden pro Spieler mit der jeweiligen Strategie berechnet. Alle Partien sind über den Startseed reproduzierbar.
 
-Enthalten sind sechs Strategien:
+Enthalten sind acht Strategien:
 
 - Zufall
 - Immer niedrig
@@ -28,6 +28,10 @@ Enthalten sind sechs Strategien:
 - Immer hoch
 - Phasenplan: hoch, mittel, niedrig
 - Adaptiv: vermeidet aktuelle Farbwinner und berücksichtigt die Phase bei Gleichstand
+- Faustregel: wird in Phase 1 hohe Karten los, wirft in Phase 2 sicher ab und meidet in Phase 3 jeden Chip
+- Rechner: wägt bei jeder Karte die erwarteten Minuspunkte gegen den Nutzen des Abwerfens ab
+
+Faustregel und Rechner sind auf Partien mit vier Spielern abgestimmt.
 
 ## Regelnmodell
 

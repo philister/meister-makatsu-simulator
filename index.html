@@ -18,11 +18,12 @@
     <main>
       <section class="panel" aria-labelledby="config-title">
         <h2 id="config-title">Simulation konfigurieren</h2>
-        <p>Wähle mindestens zwei Strategien. Jede Partie enthält jede ausgewählte Strategie genau einmal; die Sitzplätze rotieren über die Durchläufe.</p>
+        <p>Stelle für jede Strategie ein, wie viele Spieler sie verwenden. Insgesamt müssen es 2 bis 6 Spieler sein; die Sitzplätze rotieren über die Durchläufe.</p>
         <fieldset>
-          <legend>Strategien</legend>
+          <legend>Strategien und Spieleranzahl</legend>
           <div id="strategy-options" class="strategy-grid"></div>
         </fieldset>
+        <p id="player-total" class="player-total" aria-live="polite"></p>
         <div class="form-row">
           <label>
             Anzahl Spiele
@@ -49,6 +50,7 @@
               <tr>
                 <th scope="col">Rang</th>
                 <th scope="col">Strategie</th>
+                <th scope="col">Spieler</th>
                 <th scope="col">Siege</th>
                 <th scope="col">Siegquote</th>
                 <th scope="col">95%-KI</th>

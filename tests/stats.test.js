@@ -33,3 +33,18 @@ test('Das Wilson-Intervall enthält die beobachtete Siegquote', () => {
   assert.ok(upper > 0.5);
   assert.deepEqual(wilsonInterval(0, 0), [0, 0]);
 });
+
+test('Mehrere Spieler mit derselben Strategie werden separat gezählt', () => {
+  const stats = createSimulationStats(['a']);
+  recordGame(stats, ['a', 'a'], {
+    scores: [4, 6],
+    phaseScores: [[1, 1, 2], [2, 1, 3]],
+    winner: 1,
+  });
+  const [row] = finalizeSimulationStats(stats);
+  assert.equal(row.games, 2);
+  assert.equal(row.wins, 1);
+  assert.equal(row.winRate, 0.5);
+  assert.equal(row.averageScore, 5);
+  assert.equal(row.medianScore, 5);
+});

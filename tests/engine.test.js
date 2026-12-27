@@ -35,7 +35,7 @@ test('Partien sind mit demselben Seed reproduzierbar', () => {
 });
 
 test('Eine Partie enthält 6, 3 und 2 Runden mit zwei Karten pro Spieler', () => {
-  const strategies = Object.values(STRATEGIES).map((strategy) => strategy.choose);
+  const strategies = Object.values(STRATEGIES).slice(0, 6).map((strategy) => strategy.choose);
   const result = playGame({ seed: 42, strategies, includeLog: true });
   assert.equal(result.log.length, 11);
   assert.deepEqual(result.log.reduce((counts, round) => {
