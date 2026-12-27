@@ -169,6 +169,7 @@ export function playGame({ seed = 1, strategies, includeLog = false } = {}) {
         const player = players[playerId];
         const context = {
           playerId,
+          playerCount,
           hand: player.hand,
           phase,
           roundInPhase,
